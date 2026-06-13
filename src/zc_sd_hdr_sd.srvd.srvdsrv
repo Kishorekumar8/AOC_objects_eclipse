@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Header'
+define service ZC_SD_HDR_SD {
+  expose ZC_SD_HDR;
+  expose ZC_SD_ITEMS;
+}

@@ -1,0 +1,129 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: { typeName: 'SaleOrder',
+                  typeNamePlural: 'SalesOrders',
+                  title:{
+                     type: #STANDARD,
+                     label: 'Salesorders',
+                     value: 'Vbeln'
+                       },
+                  description: { value: '_customer.FirstName' }
+                 }
+
+annotate entity ZC_SD_HDR with
+{
+  @UI.facet: [
+             {
+              purpose: #HEADER,
+              type: #DATAPOINT_REFERENCE,
+              label: 'Order Net Amount',
+              position: 10,
+              targetQualifier: 'NetAmount'
+             },
+             {
+              purpose: #HEADER,
+              type: #DATAPOINT_REFERENCE,
+              label: 'Order Status',
+              position: 20,
+              targetQualifier: 'Status'
+             },
+             {
+             id: 'SOH',
+             purpose: #STANDARD,
+             position: 10,
+             label: 'Sales Header',
+             type: #IDENTIFICATION_REFERENCE
+              },
+              {id: 'SOI',
+             purpose: #STANDARD,
+             position: 20,
+             label: 'Sales Items',
+             type: #LINEITEM_REFERENCE,
+             targetElement: '_Items'
+              },
+              {id: 'CUST',
+             purpose: #STANDARD,
+             position: 30,
+             label: 'Customer Info',
+             type: #COLLECTION
+                 },
+               {
+             purpose: #STANDARD,
+             position: 10,
+             label: 'Customer Name',
+             type: #IDENTIFICATION_REFERENCE,
+             parentId: 'CUST',
+             targetQualifier: 'CustName'
+                       } ,
+              {
+             purpose: #STANDARD,
+             position: 20,
+             label: 'Customer  Address',
+             type: #FIELDGROUP_REFERENCE,
+             parentId: 'CUST',
+             targetQualifier: 'CustAddr'
+                       }
+             ]
+
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Sales Order'
+  @UI.lineItem: [{ position: 10, label: 'Sales Order', importance:#HIGH, criticality: 'StatusCriticality' }]
+  @UI.identification: [{ position: 10, label: 'Sales order' }]
+  Vbeln;
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Sales Org'
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20, label: 'Sales Org' }]
+  Vkorg;
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30, label: 'Distribution Channel' }]
+  Vtweg;
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40, label: 'Division' }]
+  Spart;
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Customer'
+  @UI.lineItem: [{ position: 50, cssDefault.width: '10rem' }]
+  @UI.identification: [{ position: 50, label: 'Customer' }]
+  Kunnr;
+  @UI.lineItem: [{ position: 60, cssDefault.width: '10rem' }]
+  @UI.identification: [{ position: 60, label: 'Net Value' }]
+  @UI.dataPoint:{ qualifier: 'NetAmount', title: 'Net Amount' }
+  Netwr;
+  @UI.lineItem: [{ position: 70, cssDefault.width: '10rem' }]
+  @UI.identification: [{ position: 70, label: 'Currency' }]
+  Waers;
+  @UI.lineItem: [{ position: 80, cssDefault.width: '10rem', criticality: 'StatusCriticality' }]
+  @UI.identification: [{ position: 80, label: 'Order Status' }]
+  @UI.dataPoint:{ qualifier: 'Status', title: 'Status' }
+  Ordst;
+  @UI.lineItem: [{ position: 90,label: 'Created Date', importance:#HIGH   }]
+  @UI.identification: [{ position: 90, label: 'Created Date' }]
+  Erdat;
+  @UI.lineItem: [{ position: 100, label: 'Created By', importance:#HIGH }]
+  @UI.identification: [{ position: 100, label: 'Created By' }]
+  Ernam;
+  @UI.lineItem: [{ position: 110, importance:#HIGH }]
+  @UI.identification: [{ position: 110, label: 'Changed Date' }]
+  Aedtm;
+  @UI.lineItem: [{ position: 120, importance:#HIGH }]
+  @UI.identification: [{ position: 120, label: 'Changed By' }]
+  Aenam;
+  @UI.identification: [{ position: 10, label: 'First Name', qualifier: 'CustName' }]
+  CustomerFirstName;
+  @UI.identification: [{ qualifier: 'CustName', label: 'Last Name', position: 20 }]
+  CustomerLastName;
+  @UI.identification: [{ qualifier: 'CustName', label: 'Id', position: 30 }]
+  CustomerId;
+  @UI.fieldGroup: [{ qualifier: 'CustAddr', label: 'Country', position: 10 }]
+  CustomerCountry;
+  @UI.fieldGroup: [{ qualifier: 'CustAddr', label: 'City', position: 20 }]
+  CustomerCity;
+  @UI.fieldGroup: [{ qualifier: 'CustAddr', label: 'Street', position: 30 }]
+  CustomerStreet;
+  @UI.fieldGroup: [{ qualifier: 'CustAddr', label: 'Pincode', position: 40 }]
+  CustomerPcode;
+  @UI.fieldGroup: [{ qualifier: 'CustAddr', label: 'Phone Number', position: 50 }]
+  CustomerPhone;
+
+}

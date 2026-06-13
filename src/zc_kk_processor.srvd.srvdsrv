@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition for Processor'
+define service ZC_KK_PROCESSOR {
+  expose ZI_KK_TRAVEL_PROCESSOR;
+  expose ZI_KK_BOOKING_PROCESSOR;
+  expose ZI_KK_BOOKSUPPL_PROCESSOR;
+}

@@ -1,0 +1,144 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo: { typeName: 'Travel',
+                  typeNamePlural: 'Travels',
+                  title:{ value: 'TravelId' },
+                  description: { value: '_Customer.FirstName' }
+                  //imageUrl: ' '
+                 }
+annotate entity ZI_KK_TRAVEL_PROCESSOR with
+{
+  @UI.facet: [
+             {
+                purpose: #HEADER,
+                type: #DATAPOINT_REFERENCE,
+                label: 'Flight Ticket Price',
+                position: 10,
+                targetQualifier: 'Price_Data'
+             },
+             {
+                purpose: #HEADER,
+                type: #DATAPOINT_REFERENCE,
+                label: 'Travel Status',
+                position: 20,
+                targetQualifier: 'Status'
+             },
+             {
+                purpose: #STANDARD,
+                type: #COLLECTION,
+                label: 'Additional Details',
+                position: 10,
+                id: 'AddDet'
+             },
+             {
+                purpose: #STANDARD,
+                type: #IDENTIFICATION_REFERENCE,
+                label: 'Travel Details',
+                position: 10,
+                id: 'TravelDet',
+                parentId: 'AddDet'
+             },
+             {
+                purpose: #STANDARD,
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Pricing Details',
+                position: 20,
+                id: 'PriceDet',
+                parentId: 'AddDet',
+                targetQualifier: 'Pricing'
+             },
+             {
+                purpose: #STANDARD,
+                type: #FIELDGROUP_REFERENCE,
+                label: 'Change log',
+                position: 30,
+                id: 'ChangeLog',
+                parentId: 'AddDet',
+                targetQualifier: 'ChangeLog'
+             },
+  //             ,
+  //             {
+  //                purpose: #STANDARD,
+  //                type: #COLLECTION,
+  //                label: 'Booking Details',
+  //                position: 20,
+  //                id: 'BookDet'
+  //             }
+
+              {
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'Bookings',
+                position: 20,
+  //                id: 'Bookings',
+  //                parentId: 'BookDet',
+                targetElement: '_Booking'
+             }
+
+             ]
+
+  @UI.lineItem: [{ position:10, label: 'Travel ID' },
+                 { type: #FOR_ACTION,label: 'Copy Travel',
+                   //inline: true,
+                   dataAction: 'copyTravel'
+                     } ]
+  @UI.identification: [{ position:10, label: 'Travel ID' }]
+  @UI.selectionField: [{ position:10 }]
+  TravelId;
+  @UI.lineItem: [{ position:20, label: 'Agency ID' , cssDefault.width: '15rem'} ]
+  @UI.identification: [{ position:20, label: 'Agency ID' }]
+  @UI.selectionField: [{ position:20 }]
+  AgencyId;
+  @UI.lineItem: [{ position:30, label: 'Customer ID' } ]
+  @UI.identification: [{ position:30, label: 'Customer ID', cssDefault.width: '10rem' } ]
+  @UI.selectionField: [{ position:30 }]
+  CustomerId;
+  //    @UI.lineItem: [{ position:10, label: 'Travel ID' } ]
+  @UI.identification: [{ position:40, label: 'Start Date' }]
+  BeginDate;
+  //    @UI.lineItem: [{ position:10, label: 'Travel ID' } ]
+  @UI.identification: [{ position:50, label: 'End Date' }]
+  EndDate;
+  @UI.lineItem: [{ position:40, label: 'Booking Fee' } ]
+  //@UI.identification: [{ position:60, label: 'Booking Fee' }]
+  @UI.fieldGroup: [{ qualifier: 'Pricing', label: 'Booking Price', position:10 }]
+  BookingFee;
+  @UI.lineItem: [{ position:50, label: 'Total Price' } ]
+  // @UI.identification: [{ position:70, label: 'Total Fee' }]
+  @UI.dataPoint:{ qualifier: 'Price_Data', title: 'Flight Price' }
+  @UI.fieldGroup: [{ qualifier: 'Pricing', label: 'Total Price', position:20 }]
+  TotalPrice;
+  //    @UI.lineItem: [{ position:60, label: 'Currency' } ]
+  //@UI.identification: [{ position:80, label: 'Currency' }]
+  @UI.fieldGroup: [{ qualifier: 'Pricing', label: 'Currency', position:30 }]
+  CurrencyCode;
+  @UI.lineItem: [{ position:90, label: 'Description', importance:#HIGH } ]
+  //@UI.identification: [{ position:140, label: 'Description' }]
+  @UI.identification: [{ position:60, label: 'Description' }]
+  Description;
+  @UI.lineItem: [{ position:60, label: 'OverallStatus', criticality: 'Criticality' , cssDefault.width: '10rem' , importance:#HIGH } ]
+  //@UI.identification: [{ position:90, label: 'Status' }]
+  @UI.identification: [{ position:70, label: 'Status' }]
+  @UI.selectionField: [{ position:40 }]
+  @UI.dataPoint:{ qualifier: 'Status', title: 'Status' }
+  OverallStatus;
+  @UI.lineItem: [{ position:70, label: 'Created By' } ]
+  //@UI.identification: [{ position:100, label: 'Agency ID' }]
+  @UI.fieldGroup: [{ qualifier: 'ChangeLog', label: 'Created By', position:10 }]
+  CreatedBy;
+  @UI.lineItem: [{ position:80, label: 'Created On' } ]
+  //@UI.identification: [{ position:120, label: 'Agency ID' }]
+  @UI.fieldGroup: [{ qualifier: 'ChangeLog', label: 'Created on', position:20 }]
+  CreatedAt;
+  @UI.lineItem: [{ position:90, label: 'Travel ID' } ]
+  //@UI.identification: [{ position:130, label: 'Agency ID' }]
+  //@UI.fieldGroup: [{ qualifier: 'ChangeLog', label: 'Created By', position:10 }]
+  @UI.fieldGroup: [{ qualifier: 'ChangeLog', label: 'Changed By', position:30 }]
+  LastChangedBy;
+  @UI.lineItem: [{ position:100, label: 'Travel ID' } ]
+  //@UI.identification: [{ position:140, label: 'Agency ID' }]
+  @UI.fieldGroup: [{ qualifier: 'ChangeLog', label: 'Changed On', position:40 }]
+  LastChangedAt;
+
+
+}

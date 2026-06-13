@@ -1,0 +1,41 @@
+@Metadata.layer: #CORE
+annotate entity ZC_HR_EMP75 with
+{
+  @UI.facet: [{
+             id: 'Employees',
+             purpose: #STANDARD,
+             position: 10,
+             label: 'Employees',
+             type: #IDENTIFICATION_REFERENCE
+              } ]
+  @UI.lineItem: [{ position: 10,
+                   label: 'Employee Id' },
+                   { type: #FOR_ACTION, label: 'Status Update',
+                     dataAction: 'statusUpdate',
+                     invocationGrouping: #ISOLATED
+                     }
+                                    ]
+  @UI.identification:[{ position: 10, label: 'Employee Id' }]
+  @UI.selectionField:[{ position: 10 }]
+  @EndUserText.label: 'Employee Id'
+  Id;
+  @UI.lineItem: [{ position: 20, label: 'First Name' }]
+  @UI.identification: [{ position: 20, label: 'First Name' }]
+  Firstname;
+  @UI.lineItem: [{ position: 30, label: 'Last Name' }]
+  @UI.identification: [{ position: 30, label: 'Last Name' }]
+  Lastname;
+  @UI.lineItem: [{ position: 40, label: 'Gender' }]
+  @UI.identification: [{ position: 40, label: 'Gender' }]
+  Gender;
+  @UI.lineItem: [{ position: 50, label: 'Age' }]
+  @UI.identification: [{ position: 50, label: 'Age' }]
+  Age;
+  @UI.lineItem: [{ position: 60, label: 'Dob' }]
+  @UI.identification: [{ position: 60, label: 'Dob' }]
+  Dob;
+  @UI.lineItem: [{ position: 70, label: 'Status' }]
+  @UI.identification: [{ position: 70, label: 'Status' }]
+  Status;
+
+}
